@@ -137,7 +137,7 @@ This section creates the studio-wide listener configuration. The credentials ent
 ### 1. Connect the studio to Kitsu
 
 1. In Clustta, select the studio you administer.
-2. Open **Studio Settings > Integrations**.
+2. Open **Studio Settings > Connections > Integrations**.
 3. Select **Kitsu**.
 4. Enter the Kitsu server URL, service-account email, and password.
 5. Select **Save**.
@@ -150,7 +150,7 @@ You can use the toggle beside Kitsu to stop or restart the listener without dele
 
 Project linking and mapping use a client-side Kitsu session in addition to the server service account.
 
-1. Open **Settings > Advanced > Integrations**.
+1. Open **Settings > Connections > Integrations**.
 2. Select **Connect Integration**, then choose **Kitsu**.
 3. Enter the same Kitsu API URL and a Kitsu account that can browse the target projects.
 4. Select **Connect**.
@@ -162,18 +162,18 @@ This credential is stored for the current Clustta client. It is used to browse K
 Repeat these steps for every project that should receive Kitsu updates:
 
 1. Open the Clustta project.
-2. Open **Project Settings > Advanced**.
-3. Select **Link Integration**.
+2. Open **Project Settings > Connections > Integrations**.
+3. Select **Link**.
 4. Choose **Kitsu**, select the matching Kitsu project, and select **Link Project**.
 
 The project link stores the Kitsu project ID. Renaming the project in either application does not break the link.
 
 ### 4. Configure project mappings
 
-Still in **Project Settings > Advanced**, configure:
+Still in **Project Settings > Connections > Integrations**, configure:
 
 - **Directory Mapping** - defines where imported Kitsu entities are created in the Clustta collection tree. Its task outputs control whether task types generate separate filenames or share one filename.
-- **Asset Type Templates** - maps each Kitsu task type to the Clustta asset template and file extension used for new assets.
+- **Asset Type Mapping** - maps each Kitsu task type to the Clustta asset type, template, and file extension used for new assets.
 - **Status Mapping** - maps each Clustta status to its Kitsu task status.
 
 For example, mapping Modeling to `<Asset>-modeling` and Rigging to `<Asset>-rigging` produces separate assets. Mapping both task types to `<Asset>` produces one shared asset, with Modeling and Rigging represented as steps.
@@ -198,7 +198,7 @@ The listener only updates a task after the Clustta project is linked and that Ki
 
 Use one mapped task and a collaborator who has the same email address in both systems:
 
-1. Confirm **Studio Settings > Integrations > Kitsu** shows **Running**.
+1. Confirm **Studio Settings > Connections > Integrations > Kitsu** shows **Running**.
 2. In Kitsu, assign the test task to that collaborator or change its status.
 3. In Clustta, sync or refresh the linked project.
 4. Confirm the mapped asset shows the new assignee or translated status.
@@ -226,7 +226,7 @@ Events for an unlinked Kitsu project or an unmapped task are ignored. Multiple e
 
 ### The integration shows Error
 
-Open the Kitsu configuration in **Studio Settings > Integrations** to see the latest listener error. Check the API URL, service-account credentials, TLS certificate, and whether the server can reach Kitsu's REST and Socket.IO endpoints.
+Open the Kitsu configuration in **Studio Settings > Connections > Integrations** to see the latest listener error. Check the API URL, service-account credentials, TLS certificate, and whether the server can reach Kitsu's REST and Socket.IO endpoints.
 
 ### The integration shows Stopped
 

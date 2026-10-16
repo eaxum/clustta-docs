@@ -149,6 +149,7 @@ export default defineConfig({
         text: 'Integrations and Plugins',
         items: [
           { text: icon(icons.plug, 'Overview'), link: '/features/integrations' },
+          { text: icon(icons.plug, 'AYON'), link: '/features/ayon-integration' },
           { text: icon(icons.refreshCw, 'Kitsu'), link: '/features/kitsu-integration' },
           { text: icon(icons.plug, 'DCC Bridge'), link: '/features/dcc-bridge' },
           { text: icon(icons.sparkles, 'AI Agent'), link: '/features/ai-agent' },

@@ -10,6 +10,14 @@ The integration uses an always-on server listener, a studio-wide service account
 
 [Learn about Kitsu and configure the integration](./kitsu-integration.md).
 
+## AYON
+
+[AYON](https://ayon.ynput.io/) is a production management and pipeline platform. Clustta imports AYON folders and tasks as mapped collections and workfile assets, then acts as the artist launcher and version-control client.
+
+Artists open imported workfiles directly from Clustta. Mapped statuses and checkpoint previews can be sent back to AYON during the normal Clustta workflow.
+
+[Learn about the AYON workflow and configure the integration](./ayon-integration.md).
+
 ## DCC Bridge
 
 The DCC Bridge is a local HTTP REST server built into the Clustta desktop client. It lets tools such as Blender, Maya, Unreal, Houdini, Nuke, and Substance query Clustta project data using their existing HTTP libraries.
