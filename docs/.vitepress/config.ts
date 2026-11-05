@@ -41,6 +41,8 @@ const icons = {
   search: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>',
 
   // Features - Integrations and Plugins
+  puzzle: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg>',
+  brick: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="8" width="20" height="13" rx="2"/><rect x="5" y="4" width="5" height="6" rx="1"/><rect x="14" y="4" width="5" height="6" rx="1"/></svg>',
   plug: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>',
   sparkles: '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>',
 
@@ -151,10 +153,10 @@ export default defineConfig({
       {
         text: 'Integrations and Plugins',
         items: [
-          { text: icon(icons.plug, 'Overview'), link: '/features/integrations' },
-          { text: icon(icons.plug, 'Creative Application Plugins'), link: '/features/plugins' },
-          { text: icon(icons.plug, 'AYON'), link: '/features/ayon-integration' },
-          { text: icon(icons.refreshCw, 'Kitsu'), link: '/features/kitsu-integration' },
+          { text: icon(icons.bookOpen, 'Overview'), link: '/features/integrations' },
+          { text: icon(icons.brick, 'Plugins'), link: '/features/plugins' },
+          { text: icon(icons.puzzle, 'AYON'), link: '/features/ayon-integration' },
+          { text: icon(icons.puzzle, 'Kitsu'), link: '/features/kitsu-integration' },
           { text: icon(icons.plug, 'DCC Bridge'), link: '/features/dcc-bridge' },
           { text: icon(icons.sparkles, 'AI Agent'), link: '/features/ai-agent' },
         ],
@@ -173,7 +175,7 @@ export default defineConfig({
       {
         text: 'Architecture',
         items: [
-          { text: icon(icons.box, 'Overview'), link: '/architecture/overview' },
+          { text: icon(icons.bookOpen, 'Overview'), link: '/architecture/overview' },
           { text: icon(icons.database, 'Storage & Versioning'), link: '/architecture/storage' },
           { text: icon(icons.refreshCw, 'Sync Model'), link: '/architecture/sync' },
           { text: icon(icons.shieldCheck, 'Security'), link: '/architecture/security' },

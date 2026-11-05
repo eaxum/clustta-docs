@@ -1,4 +1,8 @@
-# Creative Application Plugins
+---
+outline: [2, 3]
+---
+
+# Plugins
 
 Clustta plugins bring the current-file workflow into creative applications. They connect to the authenticated Plugin Bridge in Clustta Desktop, resolve the open document to its project and asset, and leave repository storage, permissions, and synchronization in Clustta.
 
@@ -35,6 +39,38 @@ The shared workflow includes resolving and tracking the current file, checkpoint
 5. Open a `.blend` file inside a downloaded Clustta project.
 
 See [Blender Extensions](https://extensions.blender.org/) for Blender's extension catalog.
+
+### Photoshop
+
+Clustta for Photoshop 0.2.0 supports Photoshop 2022 (23.0) or newer and local `.psd` and `.psb` documents. Its dock provides Track, Checkpoint, Update, Sync, and Change Status, with inline progress and feedback. It follows the active document and refreshes file state after saving, distinguishing unsaved edits from saved-file modifications. Saving does not create a checkpoint automatically.
+
+#### Install from ZIP
+
+1. [Download Clustta for Photoshop 0.2.0](https://github.com/eaxum/clustta-plugins/releases/download/photoshop-v0.2.0/clustta-photoshop-0.2.0-manual.zip).
+2. Close Photoshop. If you installed another Clustta copy through CCX, uninstall that copy through its original installer first.
+3. Extract the ZIP, then copy its entire `Clustta` folder into your Photoshop installation's `Plug-ins` directory. For Photoshop 2026:
+   - Windows: `C:\Program Files\Adobe\Adobe Photoshop 2026\Plug-ins\Clustta`
+   - macOS: `/Applications/Adobe Photoshop 2026/Plug-ins/Clustta`
+4. Confirm that `manifest.json` is directly inside `Clustta`, not an extra nested folder. Copying into the application directory may require administrator approval.
+5. Start Clustta Desktop and enable **Plugin Bridge**, then reopen Photoshop.
+6. Open **Plugins > Clustta > Clustta** to show the dock.
+
+The ZIP installation does not use Creative Cloud Desktop or UXP Developer Tool. It does not replace Photoshop's licensing requirements. Manual installation has been exercised on Windows Photoshop 2026; macOS and older supported versions still need equivalent runtime verification.
+
+Alternatively, the [CCX package](https://github.com/eaxum/clustta-plugins/releases/download/photoshop-v0.2.0/com.clustta.photoshop_PS.ccx) can be installed by opening it with Creative Cloud Desktop. Do not keep manual and CCX copies installed together.
+
+#### Connect to Clustta
+
+1. In the dock, click **Connect Bridge** and select the `.bridge-token` file created by Clustta Desktop:
+   - Windows: paste `%APPDATA%\Clustta\.bridge-token` into the file picker.
+   - macOS: use **Cmd+Shift+G** to navigate to `~/Library/Application Support/Clustta`, then **Cmd+Shift+.** to show hidden files and select `.bridge-token`.
+2. Open a saved PSD or PSB inside a downloaded Clustta project. The dock displays its project, filename, file state, and workflow status automatically.
+
+Keep the token private. The plugin caches it securely, but restarting Clustta Desktop can rotate it. If authentication fails, use **Reconnect Bridge** in the dock's flyout and select the current token. Keep Desktop running while using the plugin.
+
+#### Update or remove
+
+Close Photoshop before replacing the manually installed `Clustta` folder with a fresh copy from the new ZIP. Do not merge versions or change other plugins. Major Photoshop upgrades may require installing into the new application's directory. To uninstall a manual copy, remove only its `Clustta` folder while Photoshop is closed.
 
 ### FreeCAD
 
@@ -137,7 +173,7 @@ Plugins save through the host application before requesting a checkpoint when th
 
 ### Update
 
-Blender, FreeCAD, and Krita can run Update in the host. They confirm unsaved or local changes, close the document, wait for the Bridge restore, and reopen it afterward. GIMP, Inkscape, Nuke, Houdini, and Cavalry direct the user to close the document and complete Update in Clustta Desktop.
+Blender, FreeCAD, Krita, and Photoshop can run Update in the host. They confirm unsaved or local changes, close the document, wait for the Bridge restore, and reopen it afterward. GIMP, Inkscape, Nuke, Houdini, and Cavalry direct the user to close the document and complete Update in Clustta Desktop.
 
 ### Sync and change status
 
@@ -149,10 +185,8 @@ Long-running Track, Checkpoint, Update, and Sync operations run as Bridge jobs. 
 
 The next single-file plugin wave includes:
 
-- Photoshop for local `.psd` and `.psb` documents.
 - Substance 3D Painter for `.spp` projects.
 - Maya for `.ma` and `.mb` scenes.
-- Audacity 4 for `.aup4` projects after the workflow can start and report results inside Audacity. Its current companion repository is a deferred technical prototype, not the intended release interface.
 
 Godot and Unreal Engine are not part of this wave. Their normal unit of work spans many related files, so they require a separate project and changelist model before an embedded integration can update or checkpoint work safely.
 
