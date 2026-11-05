@@ -28,7 +28,7 @@ A typical production might move through the following stages:
 
 Not every production needs every stage, but dependencies preserve whichever path the team chooses. Review renders and approved outputs can then move into central collections where the wider team knows to find them.
 
-This works without a plugin/add-on. Blender also has deeper automation through Clustta's agent tooling today, while first-party Blender and Maya integrations are on the near-term roadmap. [Integrations](../features/integrations.md) tracks the current status.
+This works without a plugin. Blender has a first-party Clustta extension for checkpoints, Update, Sync, status changes, and optional dependency workflows. Nuke provides a menu and dockable panel, while Houdini provides a menu with focused dialogs. Both use the same current-file Bridge contract and complete Update from Clustta Desktop. Maya and Substance 3D Painter are planned. [Creative Application Plugins](../features/plugins.md) tracks current availability.
 
 ## Example Workflow
 

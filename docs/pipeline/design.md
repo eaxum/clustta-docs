@@ -10,7 +10,7 @@ Design teams can use Clustta to share large editable documents without flattenin
 
 Working files can stay separate from approved exports, with final images, PDFs, fonts, and packages published to a central collection for the rest of the team. Packaged documents or explicit dependencies are a better fit than links to files elsewhere on one designer's workstation.
 
-These applications use Clustta's normal file handling, and there is no first-party design plugin/add-on announced at present.
+These applications work with Clustta's normal file handling. Krita, GIMP, and Inkscape also have first-party Clustta plugins for checkpoints, Sync, and status changes from their host-native interfaces. Krita supports safe Update directly, while GIMP and Inkscape guide the user to complete Update from Clustta Desktop. Photoshop is planned. See [Creative Application Plugins](../features/plugins.md) for current availability.
 
 ## Example Workflow
 

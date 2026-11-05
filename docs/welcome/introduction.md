@@ -69,12 +69,14 @@ Clustta is in active development and used in production at [Eaxum](https://eaxum
 - Multiple saved desktop accounts with account switching
 - Self-hosted studio server (Docker or native Windows) and managed ClusttaCloud™
 - Kitsu integration, DCC bridge, AI assistant
+- Creative application plugins for Blender, FreeCAD, Krita, GIMP, Inkscape, Nuke, Houdini, and Cavalry
 - Shareable download links (ClusttaCloud™ only)
 
 **What's coming:**
 
 - Customizable status names and colors
-- Expanded DCC plugins (Blender, Maya, Unreal first-class)
+- Expanded creative application plugins for Photoshop, Substance 3D Painter, Maya, and Audacity
+- A separate project and changelist model for Godot, Unreal Engine, and other multi-file hosts
 - Public REST API & webhook system
 - Audit log UI
 

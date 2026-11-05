@@ -26,7 +26,7 @@ A cut-out or mixed-media production might move through the following stages:
 
 Not every production needs a puppet rig, and some teams may animate frame by frame. Dependencies can follow whichever stages are used, while review exports and approved shots move into a central output collection.
 
-This works without a plugin/add-on, and no first-party 2D animation plugin/add-on is announced at present. Toon Boom Harmony and Clip Studio Paint projects that store animation frames as separate files are better left out for now. The [overview](./overview.md#workflows-to-hold-off-on-for-now) explains why.
+This workflow works without a plugin. Krita users can track files, create checkpoints, Update, Sync, and change status from the first-party Clustta docker. Cavalry users can track files, create checkpoints, Sync, and change status for saved `.cv` scenes through a dockable UI Script; Update is completed from Clustta Desktop. Toon Boom Harmony and Clip Studio Paint projects that store animation frames as separate files are better left out for now. The [plugin guide](../features/plugins.md) tracks current availability, and the [overview](./overview.md#workflows-to-hold-off-on-for-now) explains the multi-file limitation.
 
 ## Example Workflow
 

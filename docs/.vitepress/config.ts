@@ -78,6 +78,9 @@ export default defineConfig({
   // Output to dist at root
   outDir: '../dist',
 
+  // Hosting rewrites extensionless routes to their generated HTML pages.
+  cleanUrls: true,
+
   // Resolve image/icon paths from public directory so <img src="/images/..."> works
   vite: {
     resolve: {
@@ -149,6 +152,7 @@ export default defineConfig({
         text: 'Integrations and Plugins',
         items: [
           { text: icon(icons.plug, 'Overview'), link: '/features/integrations' },
+          { text: icon(icons.plug, 'Creative Application Plugins'), link: '/features/plugins' },
           { text: icon(icons.plug, 'AYON'), link: '/features/ayon-integration' },
           { text: icon(icons.refreshCw, 'Kitsu'), link: '/features/kitsu-integration' },
           { text: icon(icons.plug, 'DCC Bridge'), link: '/features/dcc-bridge' },

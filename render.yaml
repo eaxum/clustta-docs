@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: clustta-docs
+    runtime: static
+    buildCommand: yarn install --frozen-lockfile && yarn build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /*.html

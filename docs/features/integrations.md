@@ -2,6 +2,12 @@
 
 Clustta connects to your existing creative pipeline through integrations with production tools and local APIs for plugin development.
 
+## Creative application plugins
+
+Clustta plugins are available for Blender, FreeCAD, Krita, GIMP, Inkscape, Nuke, Houdini, and Cavalry. They resolve the open document through Clustta Desktop and bring Track, Checkpoint, Sync, and Change Status into the host application. Hosts with a verified safe reopen lifecycle also support Update directly; the others guide the user to complete Update from Clustta Desktop. Blender additionally includes optional dependency workflows.
+
+[Browse plugins, compatibility, and installation steps](./plugins.md).
+
 ## Kitsu
 
 [Kitsu](https://www.cg-wire.com/kitsu) is CGWire's open-source production tracking platform. Clustta integrates with Kitsu so production metadata such as statuses, assignments, and assets can stay synchronized while source files and checkpoint history remain in Clustta.
@@ -20,7 +26,7 @@ Artists open imported workfiles directly from Clustta. Mapped statuses and check
 
 ## DCC Bridge
 
-The DCC Bridge is a local HTTP REST server built into the Clustta desktop client. It lets tools such as Blender, Maya, Unreal, Houdini, Nuke, and Substance query Clustta project data using their existing HTTP libraries.
+The DCC Bridge is a local HTTP REST server built into the Clustta desktop client. It lets the supported creative application plugins query Clustta project data using the host's available HTTP libraries.
 
 The bridge runs on the local machine and requires a local bearer token. It uses the desktop account's access to read project data and perform supported asset operations, including checkpoints, status changes, builds, and reverts.
 
@@ -52,5 +58,6 @@ The AI Agent gives supported assistants controlled access to Clustta project con
 
 - **Public REST API** with documented OpenAPI schema (currently the bridge is internal-stable, not external-stable)
 - **Webhook system** so external tools can react to Clustta events (sync, checkpoint, status change)
-- **First-party plugins** for Blender, Maya, and Unreal (the bridge is the foundation; plugins are the next layer)
+- **More first-party plugins** for Photoshop, Substance 3D Painter, Maya, and an in-host Audacity workflow
+- **Project and changelist integrations** for Godot, Unreal Engine, and other multi-file hosts after a separate safety model is defined
 - **More production tracker integrations** (Shotgrid, Ftrack)

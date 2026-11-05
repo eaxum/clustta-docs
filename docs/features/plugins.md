@@ -18,7 +18,7 @@ Plugins do not store Clustta account credentials or communicate directly with a 
 
 ## Available plugins
 
-Versioned packages are available for the plugins below. Blender, FreeCAD, and Krita have completed their focused host workflow checks. Cavalry has completed initial Windows host validation. The full latest-two-version and all-OS compatibility matrix is still being completed for GIMP, Inkscape, Nuke, and Houdini.
+Versioned packages are available for the plugins below. Host and operating-system validation coverage varies by plugin, so use the requirements in each section when choosing a package.
 
 ### Blender
 
@@ -30,7 +30,7 @@ The shared workflow includes resolving and tracking the current file, checkpoint
 
 1. Open **Edit > Preferences > Get Extensions**.
 2. Search for **Clustta** and select **Install** when the extension is available in the catalog.
-3. For a manual package, [download Clustta for Blender 1.2.9](https://github.com/eaxum/clustta-plugins/releases/download/blender-v1.2.9/clustta-1.2.9.zip), open the Get Extensions menu, select **Install from Disk**, and choose the ZIP.
+3. For a manual package, [download Clustta for Blender 1.3.0](https://github.com/eaxum/clustta-plugins/releases/download/blender-v1.3.0/clustta-1.3.0.zip), open the Get Extensions menu, select **Install from Disk**, and choose the ZIP.
 4. Start Clustta Desktop and enable **Plugin Bridge**.
 5. Open a `.blend` file inside a downloaded Clustta project.
 
@@ -125,7 +125,7 @@ The Cavalry plugin supports saved `.cv` scenes on Windows and macOS. It runs as 
 
 ### Resolve the current file
 
-When a document is opened, activated, saved, or renamed, the plugin asks the Bridge to resolve its canonical path. The plugin can then show whether the document is unsaved, outside a project, untracked, tracked, busy, or in an error state.
+Docked integrations resolve the active document when they start or refresh and may follow host document changes. Command-based integrations resolve the current saved path when an action runs. The Bridge then reports whether the document is outside a project, untracked, or tracked, along with the available actions.
 
 ### Track a file
 
@@ -133,17 +133,17 @@ A saved, non-empty file inside a Clustta project can be tracked from the plugin.
 
 ### Create a checkpoint
 
-The plugin saves through the host application before requesting a checkpoint. A comment is optional. When it is blank, Clustta uses the next version label.
+Plugins save through the host application before requesting a checkpoint when the host API allows it. Inkscape cannot save its parent document, so its command asks the user to save and confirm first. A comment is optional. When it is blank, Clustta uses the next version label.
 
 ### Update
 
-Update restores the latest permitted checkpoint to the working path. The plugin checks both unsaved host changes and local file modifications, asks before discarding either, and reopens the document only after the Bridge operation completes.
+Blender, FreeCAD, and Krita can run Update in the host. They confirm unsaved or local changes, close the document, wait for the Bridge restore, and reopen it afterward. GIMP, Inkscape, Nuke, Houdini, and Cavalry direct the user to close the document and complete Update in Clustta Desktop.
 
 ### Sync and change status
 
-Sync sends the current asset, checkpoints, and metadata to its connected Studio. Status choices come from the project, so each plugin uses the same permitted names and colors as Clustta Desktop.
+Sync sends the current asset, checkpoints, and metadata to its connected Studio. Status choices come from the project, so each plugin uses the permitted project status names from Clustta Desktop.
 
-Long-running Track, Checkpoint, Update, and Sync operations run as Bridge jobs. Plugins show progress, allow cancellation when the job supports it, and report actionable errors.
+Long-running Track, Checkpoint, Update, and Sync operations run as Bridge jobs. Docked integrations show job progress and offer cancellation when supported. Command-based integrations wait for the result and report completion or actionable errors through host dialogs.
 
 ## Coming soon
 
@@ -158,4 +158,4 @@ Godot and Unreal Engine are not part of this wave. Their normal unit of work spa
 
 ## Build a plugin
 
-Host integrations should stay thin and use the versioned Bridge rather than reading a Clustta project database. Start with the [DCC Bridge guide](./dcc-bridge.md), then use the [interactive Bridge API reference](/api/dcc-bridge/v1/) for request and response contracts.
+Host integrations should stay thin and use the versioned Bridge rather than reading a Clustta project database. Start with the [DCC Bridge guide](./dcc-bridge.md) for the current workflow and contract guidance.
