@@ -15,7 +15,7 @@ Extensions are distinct from creative-application **Plugins**:
 
 ## Managing extensions
 
-In Clustta Desktop, extensions are managed from **Settings > Connections > Integrations**:
+In Clustta Desktop, extensions are managed from **Settings > Connections > Extensions**:
 
 1. Download the `.clx` package from [clustta.com/plugins-extensions-integrations](https://clustta.com/plugins-extensions-integrations) (or select it directly).
 2. Install the `.clx` archive. Clustta validates the package manifest, entrypoint, and limits before extracting it.

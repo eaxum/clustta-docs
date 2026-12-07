@@ -28,29 +28,37 @@ All routes below start with `/v1`:
 | `GET /projects/{projectId}/workspace?ext=.blend` | Retrieve directly assigned assets and statuses together. |
 | `GET /projects/{projectId}/assets` | Retrieve assigned assets; extension filtering is optional. |
 | `GET /projects/{projectId}/statuses` | Retrieve the project's statuses. |
+| `GET /projects/{projectId}/dependency-types` | Retrieve the project's dependency types. |
 | `GET /projects/{projectId}/assets/{assetId}/checkpoints` | Read checkpoint history. |
 | `GET /projects/{projectId}/assets/{assetId}/dependencies` | Read asset dependencies. |
 
 Use IDs from these responses rather than retaining project database paths. The bridge verifies file paths against tracked assets before file operations.
 
-Operations under `/v1/projects/{projectId}/assets/{assetId}` include:
+Project and asset mutations include:
 
-- **`POST /status`** - Change asset status.
-- **`POST /checkpoints`** - Create a checkpoint from the tracked file.
-- **`POST /build`** - Build the asset with its dependencies.
-- **`POST /revert`** - Restore a checkpoint.
-- **`POST /open`** - Focus the asset in Clustta Desktop.
-- **`POST /reveal`** - Reveal the tracked file in the system file manager.
+- **`POST /projects/{projectId}/assets`** - Track an existing local file as a Clustta asset and initial checkpoint.
+- **`POST /projects/{projectId}/assets/{assetId}/status`** - Change asset status.
+- **`POST /projects/{projectId}/assets/{assetId}/checkpoints`** - Create a checkpoint from the tracked file.
+- **`POST /projects/{projectId}/assets/{assetId}/sync`** - Sync the asset with the studio.
+- **`POST /projects/{projectId}/assets/{assetId}/get-latest`** - Pull the latest checkpoint for the asset.
+- **`POST /projects/{projectId}/assets/{assetId}/build-plan`** - Compute a build plan asynchronously as a job.
+- **`POST /projects/{projectId}/assets/{assetId}/build`** - Build the asset with its dependencies.
+- **`POST /projects/{projectId}/assets/{assetId}/revert`** - Restore a checkpoint.
+- **`POST /projects/{projectId}/assets/{assetId}/open`** - Focus the asset in Clustta Desktop.
+- **`POST /projects/{projectId}/assets/{assetId}/reveal`** - Reveal the tracked file in the system file manager.
+- **`POST /projects/{projectId}/assets/{assetId}/dependencies`** and **`POST .../dependencies/import`** - Add or import asset dependencies.
+- **`POST /projects/{projectId}/checkpoint-groups/preview`** and **`POST .../checkpoint-groups`** - Preview and create multi-asset checkpoint groups.
+- **`POST /projects/{projectId}/integrations/ayon/workfiles/{resolve,prepare,import}`** - Resolve, prepare, and import AYON workfiles.
 
-Checkpoint, status, build, and revert requests accept an `Idempotency-Key` header and return `202 Accepted` with a job. Reuse the same key when retrying the same request. Open and reveal return `204 No Content`.
+Async mutations return `202 Accepted` with a job. The `Idempotency-Key` header is **required** (returning `400 Bad Request` if omitted) on `POST /checkpoints`, `/status`, `/assets`, `/sync`, `/get-latest`, and `/checkpoint-groups`, and optional on `build`, `revert`, `POST /build-plan`, `dependencies/import`, and `ayon/workfiles/import`. Reuse the same key when retrying the same request. Open and reveal return `204 No Content`.
 
-Checkpoint requests include the tracked `filePath`, an optional `message`, optional `previewPath`, and `useAsThumbnail`. Blank messages generate the next asset version comment, starting at `v0001`. Integration publishing and comment forwarding are handled by the bridge.
+Checkpoint requests include the tracked `filePath`, an optional `message`, optional `previewPath`, `useAsThumbnail`, optional `sourceAssetId`, optional `sourceCheckpointId`, and optional `sync`. Blank messages generate the next asset version comment, starting at `v0001`. Integration publishing and comment forwarding are handled by the bridge.
 
-Poll `GET /v1/jobs/{jobId}` for progress and errors. Job states are `queued`, `running`, `cancelling`, `cancelled`, `succeeded`, and `failed`. Use `POST /v1/jobs/{jobId}/cancel` where cancellation is supported. Checkpoint and status jobs cannot be cancelled after submission.
+Poll `GET /v1/jobs/{jobId}` for progress and errors. Job states are `queued`, `running`, `cancelling`, `cancelled`, `succeeded`, and `failed`. Use `POST /v1/jobs/{jobId}/cancel` where cancellation is supported. Checkpoint, status, `track-asset`, `import-dependencies`, `checkpoint-group-preview`, and `ayon-import` jobs cannot be cancelled after submission.
 
 The bridge supports versioned dependency and checkpoint-tag routes. Dependency edges expose `resolution_mode` as `floating`, `pinned`, or `tagged`, together with their resolved checkpoint and resolution status. Use the dependency-options route to retrieve eligible checkpoints and tags, and the selector route to update an edge. See the [API contract](https://github.com/eaxum/clustta-client/blob/HEAD/docs/dcc-bridge-v1.md) for request fields and routes.
 
-For an exact build, retrieve `GET /v1/projects/{projectId}/assets/{assetId}/build-plan`. Show its conflicts, downloads, and modified files before submitting `POST /build` with the returned `plan_fingerprint`. Leave `allow_modified` false unless the user has explicitly confirmed replacement of locally modified files. The bridge rejects conflicting plans and stale fingerprints, then restores the chosen checkpoints in dependency-first order.
+For an exact build, retrieve `GET /v1/projects/{projectId}/assets/{assetId}/build-plan` (or run `POST .../build-plan` for large graphs). Show its conflicts, downloads, and modified files before submitting `POST /build` with the returned `plan_fingerprint`. Leave `allow_modified` false unless the user has explicitly confirmed replacement of locally modified files. The bridge rejects conflicting plans and stale fingerprints, then restores the chosen checkpoints in dependency-first order.
 
 ## Build a plugin
 

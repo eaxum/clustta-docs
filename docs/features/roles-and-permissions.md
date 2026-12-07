@@ -22,11 +22,11 @@ The built-in roles are starting points. You can change anything except the Admin
 | Role | Typical permissions |
 |------|--------------------|
 | **Admin** | Everything. Cannot be modified or deleted. |
-| **Production Manager** | Manage assets, collections, assignments, statuses, dependencies, users, and project configuration. |
+| **Production Manager** | Project-wide visibility; manage assets, collections, assignments, statuses, dependencies, and templates (cannot manage users, delete assets/collections, checkpoint, or pull chunks). |
 | **Supervisor** | View work, approve checkpoints, assign tasks, and change statuses, with limited create and delete access. |
 | **Assistant Supervisor** | Similar to Supervisor with a narrower scope. |
-| **Artist** | Create checkpoints on assigned tasks, view dependencies, and use limited assignment actions. |
-| **Vendor** | View and checkpoint only explicitly available work. |
+| **Artist** | View assigned work, pull chunks, create checkpoints on owned/unassigned tasks, and view dependencies. |
+| **Vendor** | View and pull only explicitly available work, and update status on assigned work (cannot create checkpoints). |
 
 ## Permission categories
 
@@ -37,9 +37,10 @@ The role editor groups independent permissions by domain:
 - **Collections** - View all, create, update, and delete
 - **Users** - Add or remove project collaborators, change collaborator roles, and manage role definitions
 - **Status** - View completed work, change status, and set Done or Retake
-- **Templates** - Create, update, and delete templates
+- **Templates** - View, create, update, and delete templates
 - **Checkpoints** - View, create, delete, and pull checkpoint content
 - **Sharing** - Manage share links
+- **Scope** - Project-wide scope (access all project collections and assets without assignment or Shared membership) and Purge Trash (permanently empty trash)
 - **Project configuration** - Manage collection types, asset types, dependency types, statuses, tags, workflows, and general project settings
 - **Integrations** - Manage project integrations
 
@@ -59,7 +60,7 @@ In **Project Settings > Roles**:
 2. Enter a name and select its permissions.
 3. Click **Create** or **Update**.
 
-Existing collaborators with an edited role receive the new permissions immediately. The fixed Admin role cannot be edited, duplicated, or deleted.
+Existing collaborators with an edited role receive the new permissions immediately. The fixed Admin role cannot be edited, duplicated, or deleted, and any role currently assigned to one or more collaborators cannot be deleted until those collaborators are moved to another role.
 
 ## Assigning roles to collaborators
 
@@ -80,11 +81,13 @@ To change someone's role later, select their current role in the collaborators l
 Project Settings only shows management areas the current role can use. For example:
 
 - **Tags** requires Manage Tags.
-- **Roles** requires Manage Roles.
+- **Roles** requires Manage Roles (on remote projects with custom roles enabled).
+- **Collaborators** requires Add User, Remove User, or Change Role (on remote projects).
+- **Templates** requires View, Create, Update, or Delete Template.
 - **Asset Types** requires Manage Asset Types.
 - **Collection Types** requires Manage Collection Types.
 - **Workflows** requires Manage Workflows.
-- **Ignore List** and other general configuration require Manage Project Settings.
+- **Ignore List**, **Launch Hooks**, and **Advanced** require Manage Project Settings.
 - **Integrations** require Manage Integrations.
 
 The exact tabs available can vary as new project configuration tools are introduced.
@@ -99,9 +102,9 @@ Seeing an item does not automatically grant permission to edit, delete, checkpoi
 
 ## Compatibility with older studios
 
-Granular project-management permissions require the **project permissions** capability provided by API v2. When connected through API v1, Clustta keeps the established permissions available but does not expose the newer project configuration controls.
+Granular project-management permissions require **API v2** (`project_permissions`), while **Project-Wide Scope** (`project_role_scope`) and **Purge Trash** (`durable_trash`) require **API v3** (project schema `2.3`). When connected through older API versions, Clustta preserves established permissions and hides unsupported newer controls.
 
-Update both Clustta Desktop and the Studio server to use these permissions. See [Project Compatibility](../reference/project-compatibility.md) for details.
+Update both Clustta Desktop and the Studio server to use all API v3 role capabilities. See [Project Compatibility](../reference/project-compatibility.md) for details.
 
 ## Server-enforced permissions
 
@@ -109,7 +112,7 @@ The Studio server is the source of truth for project roles, permissions, and mem
 
 - **Operations are authorized server-side.** The server checks the user's current role before accepting project changes.
 - **Tampered changes are rejected.** Local edits that exceed the user's permissions are refused and reconciled with server state.
-- **Newer permissions are preserved.** When an API v1 client synchronizes, the server keeps the API v2 permission fields that the older client cannot represent.
+- **Newer permissions are preserved.** When an older client synchronizes, the server keeps newer API v2/v3 permission fields that the older client cannot represent.
 - **Visibility affects transfer.** The server only sends content the user is entitled to receive through visibility, assignments, dependencies, or Shared collections.
 
 Editing a local `.clst` archive does not grant additional server access.

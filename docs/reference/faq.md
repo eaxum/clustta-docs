@@ -35,7 +35,7 @@ For Personal mode, you don't need a connection at all.
 
 ## What's a "checkpoint"?
 
-A saved snapshot of an asset at a point in time, with a description, status, optional preview, author and timestamp. Like a Git commit, but for one file at a time and with metadata that fits creative review workflows. Storage is content-addressed and chunked so checkpoints cost almost nothing on disk.
+A saved snapshot of an asset at a point in time, with a description, optional preview, author, and timestamp. Like a Git commit, but for one file at a time and with metadata that fits creative review workflows. Storage is content-addressed and chunked so checkpoints cost almost nothing on disk.
 
 ## How is this different from Git LFS?
 
@@ -79,11 +79,11 @@ See [Architecture / Security](../architecture/security.md) for details.
 
 ## Can I work with people who don't have Clustta?
 
-Yes - use **share links** to send specific checkpoints to anyone, no Clustta account required. They get a download URL; you can set an expiry and revoke whenever. Good for client reviews, vendor handoffs, and one-off file sends.
+Yes - on ClusttaCloud™ studios, use **share links** to send specific checkpoints to anyone, no Clustta account required. They get a download URL with a chosen expiry (1 to 30 days). Good for client reviews, vendor handoffs, and one-off file sends.
 
 ## Can I self-host?
 
-Yes. The studio server is open source and ships as a Docker image. The [Self-Hosting guide](../getting-started/self-hosting.md) walks you through a one-line install, a manual Docker setup, and a TLS-enabled production deployment with Traefik.
+Yes. The studio server is open source and ships as a Docker image. The [Self-Hosting guide](../getting-started/self-hosting.md) walks you through a one-line install, a manual Docker setup, and a Traefik Compose template you can configure for TLS.
 
 ## What does it cost?
 
@@ -119,7 +119,7 @@ Use **Backup Project** in the project's details, then use **Import Projects** on
 
 ## Why is a newer feature missing from my studio?
 
-Clustta Desktop and the Studio server negotiate the highest API version they both support. Versioned dependency selectors and granular project-management permissions require API v2. Older installations can continue through the API v1 compatibility baseline, but those controls remain unavailable. Check the negotiated API in Studio Settings and update the older component if needed.
+Clustta Desktop and the Studio server negotiate the highest API version they both support. Versioned dependency selectors and granular project-management permissions require API v2, and project-wide role scope and durable trash require API v3 (project schema `2.3`). Older installations can continue through the API v1 compatibility baseline, but those newer controls remain unavailable. Check the negotiated API in Studio Settings and update the older component if needed.
 
 An `API version unsupported` or `426 Upgrade Required` response means the client and server have no API in common. A `.clst` archive that will not open is a separate schema issue and may require a newer Clustta release. Preserve the archive and working folder before troubleshooting. See [Project Compatibility](./project-compatibility.md).
 

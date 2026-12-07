@@ -33,8 +33,8 @@ The studio is provisioned on Clustta's infrastructure and ready to use immediate
 For a self-hosted ("private") studio:
 
 1. Install and run the studio server on your own infrastructure - see [Self-hosting](./self-hosting.md) for the full deploy guide ([clustta-client](https://github.com/eaxum/clustta-client) + [clustta-studio](https://github.com/eaxum/clustta-studio)).
-2. In the desktop app, choose **Login to a private server** and point it at your studio server's address.
-3. Sign in with the credentials configured on the server.
+2. In the desktop app, choose **Studio Server** on the welcome screen (or **Add Account** in the account menu) and enter your studio server's URL.
+3. Sign in with your configured local credentials or OIDC/SSO provider (fresh private servers create a default admin account `admin@email.com` / `password` - change it right away).
 
 No ClusttaCloud™ account is required. The studio is fully self-contained and can run completely air-gapped.
 
@@ -78,7 +78,7 @@ You can add multiple collaborators at once by separating emails with commas.
 
 Hosted personal projects and studios enforce the collaborator limits of their current plan. If adding collaborators exceeds the available allowance, review existing membership or choose a plan with sufficient capacity. Dedicated private servers do not use these cloud plan limits.
 
-Each project has its own set of roles. Six defaults ship out of the box (Admin, Production Manager, Supervisor, Assistant Supervisor, Artist, Vendor). Collaborators with **Manage Roles** permission can add, remove, edit, or duplicate them, except for the fixed **Admin** role. These granular management permissions require API v2. Read more in [Roles & Permissions](../features/roles-and-permissions.md).
+Each project has its own set of roles. Six defaults ship out of the box (Admin, Production Manager, Supervisor, Assistant Supervisor, Artist, Vendor). Collaborators with **Manage Roles** permission can add, remove, edit, or duplicate them, except for the fixed **Admin** role (and roles currently assigned to collaborators cannot be deleted). Granular project-management permissions require API v2, while Project-Wide Scope and Purge Trash require API v3 (project schema `2.3`). Read more in [Roles & Permissions](../features/roles-and-permissions.md).
 
 
 ## Switching studios

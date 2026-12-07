@@ -16,7 +16,7 @@ Each asset has:
 - **Type** - either **Task** (assignable, has a status) or **Resource** (passive, no assignment)
 - **Asset Type** - a custom classifier like *Animation*, *Concept Art*, *Texture*, *Storyboard* (each with its own icon)
 - **Tags** - free-form labels
-- **Status** (Tasks only) - Todo / WIP / WFA / Retake / Done
+- **Status** (Tasks only) - Todo / Ready / WIP / WFA / Retake / Done
 - **Assignee** (Tasks only) - the person responsible
 - **Dependencies** - other assets or collections it relies on
 - **Checkpoints** - full version history
@@ -26,7 +26,7 @@ Each asset has:
 - **Resource** is the default. Other people can see and download it, but it's not "owned" by anyone - anyone with permission can update it.
 - **Task** has a single assignee. Only the assignee can create checkpoints (the soft lock). Tasks have a status and show up on the Kanban board.
 
-You can convert between the two from the **Asset Details** pane. Assigning someone to a Resource also converts it to a Task.
+You can convert between the two from the **Asset Details** pane (a Task must be unassigned before converting it back to a Resource). Assigning someone to a Resource also converts it to a Task.
 
 ### Creating assets
 
@@ -43,8 +43,8 @@ Each collection has:
 
 - **Name**
 - **Collection Type** - custom classifier with an icon (e.g. *Characters*, *Shots*, *Sequences*, *Designs*)
-- **Shared** flag - when toggled, every project collaborator can see the collection without explicit assignment
-- **Description** and **preview image** (optional)
+- **Shared** flag (on remote projects) - when toggled, every project collaborator can see the collection without explicit assignment
+- **Assignees** (on remote projects) - direct collection assignees with scoped access to the collection and its nested items
 
 Collections can be nested as deeply as you need. A typical animation project might look like:
 
@@ -79,13 +79,13 @@ Mark a collection as a **Shared** if everyone on the project should see it regar
 - Production templates and checklists
 - Common materials, textures or sound packs
 
-Without the Shared flag, collections are only visible to users assigned to assets inside them.
+Without the Shared flag, collections are only visible to users assigned to the collection or to assets inside it (or roles with Project-Wide Scope).
 
 ### Creating collections
 
 1. Click **New Collection** on the action bar (or `Ctrl+K`).
-2. Enter a name and optionally pick a type.
-3. Toggle **Shared** if appropriate.
+2. Enter a name and optionally pick a type (or toggle **Generate multiple items** for batch creation).
+3. Toggle **Shared** if appropriate (on remote projects).
 4. Click **Create**.
 
 <!-- TODO: screenshot of Create Collection modal -->
@@ -95,8 +95,8 @@ Without the Shared flag, collections are only visible to users assigned to asset
 Both asset types and collection types are fully customizable per project. Open **Project Settings > Asset Types / Collection Types** to manage them. Each type can have:
 
 - A name
-- An icon (chosen from a built-in set)
-- A description
+- An icon (chosen from a built-in set; icons are unique per type category)
+
 
 Types make filtering and visual scanning trivial - you can immediately see which assets are characters, which are shots, which are textures.
 
@@ -114,6 +114,7 @@ The browser has multiple ways to see the same data:
 
 - **List view** - Compact strips, ideal for scanning lots of assets
 - **Grid view** - Thumbnails, ideal for visual asset libraries
+- **Columns view** - Miller-style column navigation for browsing deep hierarchies
 - **Kanban view** - Columns by status, ideal for production tracking
 
 Switch views from the icons in the top-right of the browser.
@@ -152,10 +153,15 @@ The [Agent](./ai-agent.md) also provides `/export all assets`, `/export all task
 |----------|--------|
 | `Ctrl+K` | New Collection |
 | `Ctrl+T` | New Task (asset) |
+| `Ctrl+L` | New Link |
+| `Ctrl+D` | Duplicate |
+| `Ctrl+C` / `Ctrl+X` | Copy / Cut |
+| `Ctrl+F` | Fetch (download latest) |
+| `Ctrl+Shift+F` | Build with dependencies |
 | `F2` | Rename |
 | `Ctrl+F2` | Edit metadata |
 | `Delete` | Free up space (clear local file, keep history) |
-| `Shift+Delete` | Permanently delete (to trash) |
+| `Shift+Delete` | Soft-delete (send to trash) |
 | `↵ Return` | Open / enter |
 | `Arrow keys` | Navigate the browser |
 | `F5` | Reload view |

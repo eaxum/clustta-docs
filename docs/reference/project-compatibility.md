@@ -12,8 +12,9 @@ The current APIs are:
 |-----|----------|
 | **API v1** | The compatibility baseline for older clients and servers. |
 | **API v2** | Adds versioned dependency selectors and granular project-management permissions. |
+| **API v3** | Adds project role scope (`project_role_scope`) and durable trash (`durable_trash`) with project schema `2.3`. |
 
-Servers treat requests without an API version as API v1. A new desktop client can therefore connect to a server that predates API negotiation, but controls that depend on API v2 remain unavailable.
+Servers treat requests without an API version as API v1. A new desktop client can therefore connect to a server that predates API negotiation, but controls that depend on API v2 or v3 remain unavailable.
 
 If the client and server have no API version in common, the server returns an update-required error instead of attempting an unsafe request.
 
@@ -23,14 +24,16 @@ Clustta enables features from the capabilities returned for the negotiated API:
 
 - **Versioned dependencies** - Select Latest, a checkpoint tag, or a specific checkpoint for a linked asset dependency.
 - **Project permissions** - Use separate permissions for roles, tags, types, workflows, integrations, and project settings.
+- **Project role scope** - Control whether a role sees all project content (`project_wide_scope`) or only assigned and Shared items (API v3).
+- **Durable trash** - Preserve trashed items across project syncs until an authorized user empties trash (API v3).
 
-On API v1, basic dependencies and the established role permissions continue to work. Version selectors and the newer project-management permission controls are hidden or unavailable until both the client and server support API v2.
+On API v1, basic dependencies and the established role permissions continue to work. Features introduced in API v2 or API v3 are hidden or unavailable until both the client and server support the required API version.
 
 ## Protecting newer project data
 
 The Studio server keeps the canonical project data. When serving an API v1 client, it omits fields that client does not understand, including checkpoint tags, checkpoint provenance, versioned dependency selectors, and newer project-management permissions.
 
-If a legacy client writes project data, the server preserves those newer canonical fields. Using an older client therefore does not erase metadata created through API v2.
+If a legacy client writes project data, the server preserves those newer canonical fields. Using an older client therefore does not erase metadata created through API v2 or API v3.
 
 ## Checking the connection
 
@@ -60,7 +63,7 @@ Schema migration changes project metadata structures. It does not intentionally 
 
 ### A newer feature is missing
 
-Open Studio Settings and check the negotiated API. Features such as dependency version selectors and granular project-management permissions require API v2. Update the older component, then reconnect to the studio.
+Open Studio Settings and check the negotiated API. Features such as dependency version selectors and granular project-management permissions require API v2, while project-wide role scope and durable trash require API v3 (project schema `2.3`). Update the older component, then reconnect to the studio.
 
 ### Clustta says the API version is unsupported
 

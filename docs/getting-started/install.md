@@ -40,12 +40,12 @@ chmod +x Clustta-*.AppImage
 
 ## Create an account
 
-You'll need a Clustta account to use the app. Personal projects stay on your machine by default; sign in to **ClusttaCloud™** to sync them between your own computers or to collaborate with other indie artists.
+You can work completely offline without a Clustta account, sign in to **ClusttaCloud™** (with email/password or Google, Microsoft, or Apple SSO), or connect directly to a self-hosted **Studio Server**. Personal projects stay on your machine by default; sign in to ClusttaCloud™ to sync them between your own computers or to collaborate with other indie artists.
 
 1. Open the desktop app (or visit [app.clustta.com](https://app.clustta.com)).
-2. Click **Sign up** and provide your name, email and password.
-3. Verify your email when the confirmation arrives.
-4. Sign in.
+2. Choose **Work Locally** to start immediately with a local offline account, **Studio Server** to connect to a self-hosted studio, or **Sign up / Sign in** for ClusttaCloud™ (using email/password or Google, Microsoft, or Apple SSO).
+3. If creating a ClusttaCloud™ account, verify your email when the confirmation arrives and sign in.
+4. Complete initial storage setup.
 
 <!-- TODO: screenshot of sign-in screen -->
 

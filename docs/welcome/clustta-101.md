@@ -81,7 +81,7 @@ If the asset has **dependencies** (e.g. a shot that depends on a character rig a
 
 ### 6. Track it on the board
 
-Switch to the **Kanban view** to see assets grouped by status (Todo, WIP, WFA, Retake, Done). Drag cards between columns to update status. Your producers will love this.
+Switch to the **Kanban view** to see assets grouped by status (Todo, Ready, WIP, WFA, Retake, Done). Drag cards between columns to update status. Your producers will love this.
 
 <!-- TODO: screenshot of Kanban view -->
 

@@ -34,7 +34,7 @@ The studio server can authenticate users two ways:
 | Mode | Auth source | When to use |
 |------|-------------|-------------|
 | **Cloud-connected** | Clustta global auth server | Easiest. Users sign in with their existing Clustta accounts. The studio appears in their app's switcher automatically. |
-| **Private** | A local user database on your server | Fully air-gapped. Zero outbound dependency on Clustta. You manage your own users. |
+| **Private** | A local user database (and optional OIDC/SSO) on your server | Fully air-gapped. Zero outbound dependency on Clustta. You manage your own users. |
 
 Both authentication modes are available in the Windows binary and Docker image. The Windows installer writes the choice to `studio_config.json`; Docker deployments use the `PRIVATE` environment variable.
 
@@ -83,11 +83,11 @@ curl -fsSL https://raw.githubusercontent.com/eaxum/clustta-studio/main/install.s
 | Flag | Description |
 |------|-------------|
 | `--private` | Skip ClusttaCloud™ setup (standalone/air-gapped mode) |
-| `--traefik` | Include Traefik reverse proxy with auto-TLS |
+| `--traefik` | Include Traefik reverse proxy (edit `docker-compose.yml` to enable Let's Encrypt TLS) |
 | `--dir PATH` | Custom install directory (default: `~/clustta-studio`) |
 | `--version VER` | Pin a specific image version (default: `latest`) |
 
-Example - private mode with Traefik (auto-HTTPS):
+Example - private mode with Traefik:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/eaxum/clustta-studio/main/install.sh | bash -s -- --private --traefik
@@ -158,7 +158,7 @@ Pick one of two Compose files:
 curl -fsSL https://raw.githubusercontent.com/eaxum/clustta-studio/main/deploy/docker-compose.yml -o docker-compose.yml
 ```
 
-**With Traefik** - built-in reverse proxy with automatic Let's Encrypt TLS:
+**With Traefik** - built-in reverse proxy template (TLS/Let's Encrypt directives are commented out by default - uncomment and configure your domain, and disable `--api.insecure=true` / port `8080` before exposing publicly):
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/eaxum/clustta-studio/main/deploy/docker-compose.traefik.yml -o docker-compose.yml
@@ -196,6 +196,16 @@ CLUSTTA_SERVER_URL=https://your-host-domain
 ```
 
 The `StudioKey` is generated when you click **Create Studio > Dedicated** in the desktop client. See [Studios & Collaboration](./studios.md).
+
+On a fresh private server (`PRIVATE=true`), Clustta creates a default admin account (`admin@email.com` / `password`). Sign in and change this password immediately. Self-hosted servers also support **OIDC/SSO** authentication configured in **Studio Settings > Authentication** (a single OIDC provider in Community edition, or multiple providers on licensed enterprise servers).
+
+Additional optional `clustta-studio` environment variables:
+
+- `CLUSTTA_HOST`, `CLUSTTA_PORT`, and `CLUSTTA_SERVER_ALT_URL` - bind address, port, and alternate server URL.
+- `SECURE_COOKIES=true` - set when running behind HTTPS/TLS.
+- `AUTH_SECRET_KEY` - encryption key for stored OIDC secrets (auto-generated if unset).
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` - SMTP settings for transactional emails.
+- `INTEGRATION_SECRET_KEY` and `INTEGRATION_RECONCILE_INTERVAL` (default `30m`) - encryption key and sync interval for Studio integrations such as Kitsu.
 
 ### 4. Start the server
 
@@ -237,12 +247,10 @@ sudo chmod a+w ./projects/ ./storage/
 
 Once the server is running:
 
-1. In the desktop app, click the studio switcher dropdown.
-2. Choose **Add Studio**.
-3. Enter your studio's URL (e.g. `https://studio.your-domain.com` or `http://192.168.1.50:7774`).
-4. Sign in with your Clustta account (cloud-connected) or local credentials (private mode).
+1. For a **cloud-connected** studio, sign in with your ClusttaCloud™ account and select the studio from the studio switcher dropdown.
+2. For a **private** self-hosted studio, choose **Studio Server** on the welcome screen (or open the account menu from your profile avatar and choose **Add Account**), enter your studio's URL (e.g. `https://studio.your-domain.com` or `http://192.168.1.50:7774`), and sign in with your local credentials or OIDC/SSO.
 
-Your studio now appears in the switcher and you can start creating projects.
+Private-server sessions are managed as separate accounts in the account menu (the studio switcher dropdown is disabled while signed in to a private server).
 
 ## Backups
 
@@ -266,7 +274,7 @@ docker compose pull
 docker compose up -d
 ```
 
-Clustta Desktop and the Studio server negotiate the highest API version they both support. Older installations use the API v1 compatibility baseline, while API v2 enables versioned dependencies and granular project-management permissions.
+Clustta Desktop and the Studio server negotiate the highest API version they both support. API v1 is the compatibility baseline, API v2 enables versioned dependencies and granular project-management permissions, and API v3 (project schema `2.3`) adds `project_role_scope` and `durable_trash`.
 
 After updating, reconnect the desktop app and open **Studio Settings** to confirm the server version, negotiated API, supported APIs, and project schema. Update both components when you need a feature that is unavailable in their shared API. See [Project Compatibility](../reference/project-compatibility.md).
 
@@ -283,7 +291,7 @@ After updating, reconnect the desktop app and open **Studio Settings** to confir
 | Windows console is not visible | Check `windows_ui_mode`; `tray` hides the console and `headless` disables both console and tray |
 | Windows tray icon is missing | `headless` mode intentionally has no tray icon; change the mode and restart if interactive controls are needed |
 | Need logs from a Windows server | Open `studio_server.log` in the installation directory |
-| New dependency or permission controls are missing | Check the negotiated API in Studio Settings; these controls require API v2 on both the desktop client and server |
+| New dependency, role, or trash controls are missing | Check the negotiated API in Studio Settings; versioned dependencies and project permissions require API v2, and role scope and durable trash require API v3 |
 | Server returns `426 Upgrade Required` | The client and server have no API version in common; update the older component and reconnect |
 
 For more, file an issue at [github.com/eaxum/clustta-studio](https://github.com/eaxum/clustta-studio/issues).

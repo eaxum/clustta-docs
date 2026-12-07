@@ -10,8 +10,7 @@ A checkpoint is a saved snapshot of an asset at a point in time. Every checkpoin
 - A **comment** describing what changed
 - Who made it (author)
 - When it was made (timestamp)
-- An optional **preview image** (auto-generated or user-supplied)
-- A **status** at the time of the checkpoint (Todo / WIP / WFA / Retake / Done)
+- An optional **preview** attachment (image or file)
 - The **chunks** that make up the file at that version
 - An optional **source checkpoint** that records where the work came from
 
@@ -41,21 +40,21 @@ The savings compound across collaborators because the same chunks shared across 
 
 ## Creating a checkpoint
 
-Three ways:
+Two ways:
 
 1. **Click the Modified state** indicator on any modified asset.
-2. Use the keyboard shortcut **`Ctrl+Shift+C`** with the asset selected.
-3. Right-click the asset → **Create Checkpoint**.
+2. Use the keyboard shortcut **`Ctrl+Shift+C`** (`Cmd+Shift+C` on macOS) with the asset selected.
+
+(You can also choose **Create Checkpoints** from multi-selection or a collection action.)
 
 In the dialog:
 
 - Add a meaningful **comment** ("blocking pass complete", "revised character animation"). Leaving it blank generates the next asset version as the comment, starting at `v0001`.
-- Optionally change the **status**.
-- Optionally attach or capture a **preview image**.
+- Optionally change the asset's **status**.
+- Optionally attach an image or file preview, or paste an image directly from your clipboard.
 - Optionally toggle **Use image as task cover** so the asset card shows it.
-- Optionally assign a **checkpoint tag**. If the tag is already assigned to another checkpoint for this asset, it moves to the new checkpoint.
-- Optionally select a **source asset and checkpoint** to record provenance. Choose **Latest** to resolve the source asset's latest checkpoint when you create the checkpoint, or select a specific checkpoint.
-- Optionally toggle **Sync after checkpoint** to push immediately.
+- Open **Advanced** to optionally assign a **checkpoint tag** (if the tag is already assigned to another checkpoint for this asset, it moves to the new checkpoint) or select a **source asset and checkpoint** to record provenance (**Latest** resolves the source asset's latest checkpoint at creation time).
+- Toggle **Show existing checkpoints** to inspect recent history beside the form, and when linked to an external integration, optionally toggle **Send to integration** to push status and preview updates.
 
 Click **Create**.
 
@@ -77,12 +76,15 @@ The comment, source, and optional checkpoint tag apply to the created checkpoint
 
 ## Browsing history
 
-Select any asset and look at the details pane (right side). You'll see every checkpoint in reverse-chronological order: comment, author, date, preview thumbnail.
+Select any asset and look at the details pane (right side). Checkpoints are grouped by date tier and searchable by comment, author, or date, showing any **Pinned by N dependencies** indicator badge. You can also inspect activity across the whole project in the **Project Checkpoints** timeline pane.
 
 Click a checkpoint to expand its actions:
 
 - **Open** - Open that exact version in your default app (a temp file is reconstructed from chunks)
+- **Download** - Fetch checkpoint content when it is not yet cached locally
+- **Edit** - Update checkpoint comment or source metadata
 - **Revert** - Replace the working file with this version
+- **Share** - Create a shareable download link for a synced checkpoint (Cloud studios)
 - **Delete** - Send this checkpoint to trash (recoverable until purge)
 
 <!-- TODO: screenshot of checkpoint history in details pane -->

@@ -69,7 +69,7 @@ This background merge is the direction Clustta is moving toward. Polling is an i
 
 ## Local-first files, manual full sync
 
-File and checkpoint transfer remains user-controlled. A user presses Sync or uses `Ctrl+Alt+S` (`Cmd+Alt+S` on macOS) to reconcile local edits, transfer chunks, and download file content selected by the project's sync rules. Reasons include:
+File and checkpoint transfer remains user-controlled by default. A user presses Sync or uses `Ctrl+Alt+S` (`Cmd+Alt+S` on macOS) to reconcile local edits, transfer chunks, and download file content selected by the project's sync rules. (An opt-in experimental **Sync after checkpoint** setting is also available in **User Settings > Experimental Features**.) Reasons include:
 
 - A teammate's half-broken intermediate save shouldn't auto-replace what you have open.
 - A multi-GB upload shouldn't kick off mid-render.
@@ -85,6 +85,7 @@ Some collaboration metadata uses a remote-first path rather than waiting for the
 - Asset assignment and unassignment.
 - Whether an asset is treated as a task.
 - Collection sharing changes.
+- Asset type and collection type updates.
 - Collection assignment and unassignment.
 
 These operations update immediately for the person making the change. Other connected clients receive the result through their project update path, which is currently polling-based.
@@ -123,6 +124,7 @@ Before exchanging project data, the desktop client and Studio server select the 
 
 - **API v1** is the compatibility baseline. Requests without a version use API v1 so clients and servers from before negotiation can still connect.
 - **API v2** adds versioned dependency selectors and granular project-management permissions.
+- **API v3** (project schema `2.3`) adds `project_role_scope` and `durable_trash`.
 
 For API v1 clients, the server projects canonical data into the legacy shape and omits fields the client cannot interpret. If that client later writes project data, the server preserves the newer checkpoint, dependency, and permission fields rather than replacing them with empty legacy values.
 

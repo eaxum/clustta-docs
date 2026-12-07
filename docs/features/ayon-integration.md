@@ -48,8 +48,8 @@ Do not append an individual REST endpoint such as `/api/profile`. Clustta adds t
 
 ## Connect Clustta to AYON
 
-1. In Clustta Desktop, open **Settings > Connections > Integrations**.
-2. Select **Connect Integration**, then select **AYON**.
+1. In Clustta Desktop, open **Settings > Connections > Extensions**.
+2. Install (if not already installed) and enable the **AYON** extension, then select **Sign In** / **Manage**.
 3. Enter the AYON Server URL and service-user API key.
 4. Select **Connect**.
 
@@ -165,7 +165,7 @@ Changing the status of a mapped asset in Clustta pushes the corresponding mapped
 
 Use one AYON task for an end-to-end check:
 
-1. Confirm AYON appears as connected in **Settings > Connections > Integrations**.
+1. Confirm AYON appears as connected in **Settings > Connections > Extensions**.
 2. Confirm the Clustta project is linked to the expected AYON project.
 3. Confirm the AYON task type has an asset type and file template mapping.
 4. Import the task and confirm its collection and asset appear in Clustta.

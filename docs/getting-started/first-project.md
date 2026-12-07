@@ -30,7 +30,7 @@ Import copies the selected archives into Clustta's configured project data locat
 
 Double-click the project in the list to open it. You'll see the Clustta browser - empty, since you haven't added anything yet.
 
-The browser is your project's home base. From here you'll create collections, add assets, view checkpoints, manage assignments, and switch between views (List, Grid, Kanban, Workflow).
+The browser is your project's home base. From here you'll create collections, add assets, view checkpoints, manage assignments, and switch between views (List, Grid, Columns, Kanban).
 
 ## Add your first asset
 
@@ -53,7 +53,7 @@ If your studio has set up [asset templates](../features/asset-templates.md), you
 
 1. Click **New Asset** on the action bar.
 2. Pick the template (e.g. "Blender Scene", "Photoshop Document").
-3. Give it a name, optionally set a type and tags.
+3. Give it a name and optionally set an asset type.
 4. Click **Create**.
 
 Clustta creates the file from the template and registers it. Double-click to open it in the appropriate application.
@@ -69,7 +69,7 @@ To preserve this version:
 1. Click the **Modified** indicator on the asset (or use `Ctrl+Shift+C`).
 2. A checkpoint dialog appears.
 3. Add a **comment** describing what changed ("blocking pass", "color tweak", "fixed UVs").
-4. Optionally set the **status** (Todo, WIP, WFA, Retake, Done).
+4. Optionally set the **status** (Todo, Ready, WIP, WFA, Retake, Done).
 5. Optionally attach or capture a **preview image**.
 6. Optionally assign a checkpoint tag or record a source checkpoint.
 7. Click **Create**.

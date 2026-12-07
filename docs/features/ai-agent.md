@@ -60,7 +60,6 @@ When a DCC tool (Blender today) is configured, the agent can also:
 - Run Python scripts (file or inline) inside `.blend` files for custom automation
 - Modify render settings (engine, resolution, frame rate, output format) on `.blend` files
 - Link or append objects from dependency assets into a target `.blend` using Clustta's dependency graph
-- Run arbitrary terminal commands in a visible window
 
 ### Generate scripts
 
@@ -82,11 +81,10 @@ The agent is provider-agnostic - pick the one that fits your privacy and cost pr
 
 ## Setting it up
 
-1. Open the desktop app and go to **Settings &rarr; Advanced &rarr; AI Agent**.
+1. Open the desktop app and go to **Settings > Connections > Integrations**.
 2. Pick a provider.
-3. Paste your API key (or for Ollama, point to your local Ollama server URL).
-4. Pick a model.
-5. Save.
+3. Paste your API key (for **Ollama**, no API key or server URL is needed - Clustta connects to `http://localhost:11434` automatically).
+4. Save, then pick your model from the dropdown in the Agent panel.
 
 The agent panel becomes available in the project view. Open or close it with `Ctrl+I` (`Cmd+I` on macOS).
 
@@ -100,14 +98,14 @@ Script references are resolved and validated against the selected scope before e
 
 ## What it doesn't do
 
-- It **does not read file contents**. It sees metadata: names, types, tags, statuses, comments, assignees, dependencies, checkpoint history. The actual binary contents of your files are never sent to the model.
+- It **does not read binary asset contents**. It sees project metadata (names, types, tags, statuses, comments, assignees, dependencies, checkpoint history), and can read or (with your approval) create/edit tracked text scripts in the configured project Scripts directory. The actual binary contents of your creative files are never sent to the model.
 - It **does not learn from your project across sessions**. Each conversation starts fresh.
 - It **does not bypass your permissions**. The agent can only do what your role lets you do; the server enforces permissions on every action just like a normal client.
 
 ## Privacy considerations
 
 - With **Ollama**, queries never leave your machine. The model runs locally.
-- With cloud providers, only the metadata needed to answer your question or carry out an action is sent - names, statuses, structural information. File contents are never transmitted.
+- With cloud providers, only the metadata (and approved project script text, when referenced) needed to answer your question or carry out an action is sent. Binary creative file contents are never transmitted.
 - Studios with sensitive client work should default to Ollama or an on-prem inference setup.
 
 ## Tips

@@ -85,17 +85,18 @@ Metadata syncs in full so everyone sees the same project structure. Chunk transf
 
 Two modes, depending on studio configuration:
 
-- **Cloud-connected** - Users sign in with their Clustta account. The global server issues a token; the studio server validates it via the global server.
-- **Private** - Users sign in against a local user database on the studio server. No outbound calls.
+- **Cloud-connected** - Users sign in with their Clustta account (email/password or Google, Microsoft, or Apple SSO). The global server issues a token; the studio server validates it via the global server.
+- **Private** - Users sign in against a local user database or configured OIDC/SSO provider on the studio server. No outbound calls to Clustta.
 
-The desktop client supports holding sessions for multiple studios simultaneously and switches between them via the studio dropdown.
+The desktop client supports holding sessions for multiple accounts and studios simultaneously: Cloud studios under one account switch via the studio dropdown, while private self-hosted studio sessions are saved as separate accounts in the Account menu (the studio dropdown is disabled for private-server accounts).
 
 ## Where data lives
 
 | Data | Location | Notes |
 |------|----------|-------|
 | Working files | User's chosen working folder | Regular files on disk |
-| Project metadata + chunks | `~/.clustta` (per studio) `.clst` files | Per-project SQLite |
+| Application config & settings | OS user config directory (`%APPDATA%/Clustta`, `~/Library/Application Support/Clustta`, `~/.config/Clustta`) | Extension packages, settings, bridge token |
+| Local project metadata + chunks | `~/Documents/clustta/<username>` (default, configurable) | Per-project `.clst` SQLite archives |
 | Studio project metadata | Configured projects directory, commonly `./projects/` | One `.clst` per project; includes chunks in Compact mode |
 | Dedicated Deflated chunks | Configured storage directory, commonly `./storage/` | Must be backed up with the matching `.clst` files |
 | Cloud-managed chunks | Cloudflare R2 | Used internally by ClusttaCloud™ |

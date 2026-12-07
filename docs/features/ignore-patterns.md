@@ -19,9 +19,9 @@ Open **Project Settings → Ignore List**.
 Add patterns one at a time:
 
 1. Type the path, name, or extension to ignore.
-2. Press Enter.
+2. Press `Enter`, `Space`, or `Comma` (`,`).
 
-You can also paste a **comma-separated list** of patterns (e.g. `.tmp, .bak, Thumbs.db, __pycache__`). Clustta will parse it and add each entry to the list.
+You can also paste a **comma- or newline-separated list** of patterns (e.g. `.tmp, .bak, Thumbs.db, __pycache__`). Clustta parses each entry and automatically strips comment lines starting with `#`, `//`, or `/*`.
 
 Patterns can be:
 
@@ -30,18 +30,19 @@ Patterns can be:
 - A **folder** - `__pycache__`, `Saved/`, `Intermediate/`
 - A **path with wildcards** - `*.log`, `Build/*.pdb`
 
-Order doesn't matter. Patterns are evaluated against every detected path.
+Order matters when using `!` negation patterns: rules are evaluated sequentially, so an earlier match can be overridden by a later `!` negation (or re-ignored by a subsequent rule).
 
 <!-- TODO: screenshot of Ignore List in Project Settings -->
 
-## Built-in ignore lists
+## Built-in and custom ignore lists
 
-Clustta ships with curated ignore lists for common engines and tools so you don't have to build them from scratch:
+Clustta ships with 13 curated ignore presets for common engines and creative tools so you don't have to build them from scratch:
 
-- **Unreal Engine** - Filters out `Binaries/`, `Intermediate/`, `Saved/`, `DerivedDataCache/`, `.vs/`, `.idea/`, generated `.pdb`/`.lib`/`.exp` files, and Unreal's many cache and IDE artifacts.
-- More engine presets coming as users contribute them.
+- **Game engines**: Unreal Engine, Unity, Godot
+- **3D & animation**: Blender, Houdini, Maya, 3ds Max, Cinema 4D, Toon Boom Harmony
+- **Compositing, video & texturing**: Nuke, DaVinci Resolve, After Effects, Substance
 
-You can apply a built-in list as a starting point and extend it from there.
+Applying a preset merges new entries without duplicating existing patterns. You can also save your current list as a reusable custom preset (**Save as Preset**), delete custom presets, or use **Clear All** to reset the list.
 
 ## When to ignore vs. when to track
 

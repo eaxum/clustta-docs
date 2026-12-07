@@ -6,10 +6,10 @@ Assignments tell Clustta who owns a task. Statuses tell everyone where each task
 
 ### How they work
 
-- Only **Task** assets can be assigned. (Convert a Resource to a Task to assign it - see [Collections & Assets](./collections-and-assets.md).)
-- A task has **at most one assignee** at any time. This is intentional.
-- Only the assignee can create checkpoints on the task. We call this a **soft lock**.
-- Single ownership eliminates the entire category of "two artists worked on the same file in parallel" merge conflicts.
+- **Task assets** have **at most one assignee** at any time. Assigning a Resource asset automatically converts it to a Task.
+- **Collections** on remote projects also support **multiple assignees**, granting scoped access over the collection and its nested items for roles without project-wide scope.
+- When an asset is assigned, **only the assignee** can create checkpoints on it. We call this a **soft lock**. Unassigned tasks can be checkpointed by any collaborator with Create Checkpoint permission and access to that scope.
+- Single task ownership eliminates the entire category of "two artists worked on the same file in parallel" merge conflicts.
 
 When you assign a task to a user, they get:
 
@@ -33,7 +33,7 @@ Just pick a different person. The previous assignee loses checkpoint rights but 
 
 ### Unassigning
 
-Click the assignee → **Unassign**. The task is then unowned and no one can checkpoint it until it's assigned again.
+Click the assignee > **Unassign**. The task becomes unowned again, so any collaborator with Create Checkpoint permission and access to its scope can checkpoint it (or it can be assigned to another artist).
 
 ## Statuses
 
@@ -41,11 +41,12 @@ Each Task has a status that reflects where it is in the production pipeline.
 
 ### Built-in statuses
 
-Clustta ships with five statuses:
+Clustta ships with six statuses:
 
 | Status | Meaning | Typical next step |
 |--------|---------|-------------------|
-| **Todo** | Identified but not started | Pick it up, set to WIP |
+| **Todo** | Identified but not started | Move to Ready or WIP |
+| **Ready** | Prepared and ready to pick up | Pick it up, set to WIP |
 | **WIP** | Work in progress | Checkpoint regularly; set to WFA when ready for review |
 | **WFA** | Waiting for approval (review) | Supervisor reviews; sets to Done or Retake |
 | **Retake** | Sent back with notes | Address notes, set back to WIP |
@@ -57,7 +58,7 @@ Custom status names, colors, and short labels are on the roadmap.
 
 - **From the asset row** - Click the status pill.
 - **From the Kanban board** - Drag the card between columns.
-- **At checkpoint time** - The Create Checkpoint dialog includes a status picker. A common pattern is to checkpoint *and* move from WIP → WFA in one step.
+- **At checkpoint time** - The Create Checkpoint dialog includes a status picker that updates the asset's current status alongside creating the checkpoint (for example, checkpointing and moving from WIP to WFA in one step).
 
 <!-- TODO: screenshot of status pill / Kanban drag -->
 
@@ -73,25 +74,17 @@ Switch the browser to **Kanban view** to see assets grouped into status columns.
 
 ## Filtering & queues
 
-Useful built-in views:
+Useful built-in workspace tabs and filters:
 
-- **Default** - everything in the current collection
+- **Project** - everything visible to you in the project
 - **My Tasks** - tasks assigned to you
-- **Assigned tasks** - every task that has any assignee (filter further by user)
+- **Assignee filter** - filter by specific collaborators, **Is Assigned**, or **Is Not Assigned**
 
 Combine with type/tag filters to slice however you need.
 
-## Status + Checkpoint = audit trail
+## Checkpoint comments and status updates
 
-Every checkpoint records the status it was created at. So when you look back at a task's checkpoint history, you can see:
-
-- "Sent to WFA on March 6 with this image"
-- "Came back as Retake on March 8"
-- "Re-checkpointed in WIP on March 9"
-- "Resubmitted to WFA on March 10"
-- "Done on March 11"
-
-This is the auditable production trail you'd otherwise have to maintain in a separate tracker.
+Checkpoints record their author, timestamp, comment, tags, and optional preview attachments, while status lives on the asset itself. Setting a status in the Create Checkpoint dialog updates the asset's current status, so pairing descriptive checkpoint comments (such as "Submitted for WFA review" or "Addressed retake notes") with status updates gives your team a clear production trail.
 
 ## Quick reference
 

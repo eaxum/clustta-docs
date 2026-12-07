@@ -129,7 +129,7 @@ If Kitsu is behind a reverse proxy, make sure WebSocket upgrades are enabled for
 
 Restart the Clustta server after setting the environment variables. At startup, the server loads every enabled studio integration and starts one listener for each studio.
 
-If `INTEGRATION_SECRET_KEY` is missing, the server logs that Studio integrations are disabled. If it is malformed, server startup fails with an invalid-key error.
+If `INTEGRATION_SECRET_KEY` is missing, Studio integrations remain disabled. If it is malformed, the Studio server logs a warning and continues starting with integrations disabled.
 
 ## Part 2: Configure Clustta Studio
 
@@ -151,8 +151,8 @@ You can use the toggle beside Kitsu to stop or restart the listener without dele
 
 Project linking and mapping use a client-side Kitsu session in addition to the server service account.
 
-1. Open **Settings > Connections > Integrations**.
-2. Select **Connect Integration**, then choose **Kitsu**.
+1. Open **Settings > Connections > Extensions**.
+2. Install (if not already installed) and enable the **Kitsu** extension, then select **Sign In** / **Manage**.
 3. Enter the same Kitsu API URL and a Kitsu account that can browse the target projects.
 4. Select **Connect**.
 

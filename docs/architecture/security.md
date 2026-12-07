@@ -58,8 +58,8 @@ See [Extensions](../features/extensions.md) for the extension model and manifest
 
 Two supported modes:
 
-- **Cloud-connected** - Users sign in with their Clustta account. The global server issues a session token; the studio server validates it. Sessions are scoped per studio.
-- **Private mode** - The studio server holds its own user database. No outbound auth dependency. Suitable for air-gapped deployments.
+- **Cloud-connected** - Users sign in with their Clustta account (email/password or Google, Microsoft, or Apple SSO). The global server issues a session token; the studio server validates it. Sessions are scoped per studio.
+- **Private mode** - The studio server holds its own user database and optional OIDC/SSO configuration. No outbound auth dependency on Clustta. Suitable for air-gapped deployments.
 
 Sessions are stored client-side in the **OS keyring** (Windows Credential Manager, macOS Keychain, Linux Secret Service) - not in plaintext config files.
 
@@ -86,10 +86,10 @@ See [Roles & Permissions](../features/roles-and-permissions.md) for the full bre
 
 Clustta separates *what you can see* from *what you can do*:
 
-- **What you can see** is gated by **assignment** and **Shared collections**. Even with broad role permissions, you can only see content assigned to you (recursively, through dependencies) or in collections marked as Shared. (Shared collections are still labelled `Library` in the underlying database.)
+- **What you can see** is gated by **assignment**, **Shared collections**, and the **Project-Wide Scope** role permission. Unless a role has Project-Wide Scope enabled (default for Admin and Production Manager), you only see content assigned to you (recursively, through dependencies) or in collections marked as Shared. (Shared collections are still labelled `Library` in the underlying database.)
 - **What you can do** with what you can see is gated by **role permissions**.
 
-This means an artist with a permissive role still doesn't get to download every asset in the project - only the ones they're working on. Selective sync enforces the visibility rules at the bandwidth level too.
+- **What you can do** with what you can see is gated by **role permissions**. For roles without Project-Wide Scope, selective sync enforces visibility rules at the bandwidth level too.
 
 ### Single ownership for tasks
 
@@ -99,7 +99,7 @@ Only one user is assigned to a Task at a time, and only the assignee can create 
 
 ### TLS everywhere in production
 
-All client ↔ server communication should run over **HTTPS / TLS**. The ClusttaCloud™ and the recommended Traefik-based self-host deployment both terminate TLS using Let's Encrypt-issued certificates.
+All client ↔ server communication should run over **HTTPS / TLS**. The self-host Traefik Compose template provides Let's Encrypt directives you can uncomment and configure for your domain.
 
 For self-hosted standalone deployments without Traefik, run a TLS-terminating reverse proxy (nginx, Caddy) in front. Production studio servers should never accept plaintext HTTP from the public internet.
 
@@ -163,7 +163,7 @@ For full, contractually-binding terms, refer to your studio's customer agreement
 Recommendations for studios using Clustta:
 
 1. **Enable full-disk encryption** on every device with project files. This is the single biggest improvement to your data-at-rest posture.
-2. **Run TLS** on any self-hosted studio server reachable from outside your LAN. Traefik makes this one flag.
+2. **Run TLS** on any self-hosted studio server reachable from outside your LAN. With the Traefik Compose template, uncomment the Let's Encrypt / TLS directives for your domain and disable the insecure Traefik dashboard before exposing it publicly.
 3. **Review project roles** periodically. Strip unnecessary permissions; rotate Admin access when team composition changes.
 4. **Use short share-link expiries** for client previews. Revoke after delivery.
 5. **Back up `.clst` files** on a schedule. They're single files; backup tooling is straightforward.

@@ -29,9 +29,9 @@ Templates aren't limited to DCC files. You can template `.txt` checklists, `.jso
 
 1. Open the source app (Blender, Photoshop, etc.).
 2. Set up the file exactly as you want a new asset to start. Save it anywhere on disk.
-3. In Clustta, open **Project Settings → Templates → Add Template**.
-4. Give it a clear name (e.g. *Blender Animation Scene*, *Brand PSD Layout*).
-5. Pick the file you saved.
+3. In Clustta, open **Project Settings > Templates > Add Template**.
+4. Pick one or more files you saved on disk.
+5. Review or edit each template's name inline (names must be unique).
 6. Click **Create**.
 
 ::: tip
@@ -45,8 +45,8 @@ Once registered, you can delete the original file. Clustta has copied the conten
 From the browser:
 
 1. Click **New Asset** on the action bar.
-2. Pick the template you want.
-3. Enter a name, optionally set type and tags.
+2. Open **Show Options** and pick the template you want.
+3. Enter a name and optionally set the asset type.
 4. Click **Create**.
 
 Clustta materializes the template's contents as a new working file. Double-click to open it in your DCC tool.

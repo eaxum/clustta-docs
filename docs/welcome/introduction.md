@@ -60,22 +60,22 @@ Clustta is in active development and used in production at [Eaxum](https://eaxum
 **What works today:**
 
 - Cross-platform desktop client (Windows, macOS, Linux) via the [Microsoft Store](https://apps.microsoft.com/detail/9PNRGHGP3LGX), [Mac App Store](https://apps.apple.com/us/app/clustta/id6748349288) and [direct download](https://clustta.com/download)
-- Personal and Studio modes (with optional ClusttaCloud™ sync for personal projects)
+- Personal (including offline-only **Work Locally** mode without an account) and Studio modes (with optional ClusttaCloud™ sync for personal projects)
 - Checkpointing, chunked storage, selective sync, conflict resolution
 - Checkpoint provenance, checkpoint tags, and grouped checkpoint creation
 - Roles & permissions, dependencies, workflows, asset templates
 - Background activity tracking, portable project import, and desktop backups
 - Versioned client-server API negotiation with backward-compatible sync
-- Multiple saved desktop accounts with account switching
+- Multiple saved desktop accounts with account switching, ClusttaCloud™ SSO (Google, Microsoft, Apple), and self-hosted OIDC/SSO
 - Self-hosted studio server (Docker or native Windows) and managed ClusttaCloud™
-- Kitsu integration, DCC bridge, AI assistant
-- Creative application plugins for Blender, FreeCAD, Krita, GIMP, Inkscape, Nuke, Houdini, and Cavalry
+- Kitsu and AYON `.clx` extensions, DCC bridge, AI assistant
+- Creative application plugins for Blender, Photoshop, FreeCAD, Krita, GIMP, Inkscape, Nuke, Houdini, and Cavalry
 - Shareable download links (ClusttaCloud™ only)
 
 **What's coming:**
 
 - Customizable status names and colors
-- Expanded creative application plugins for Photoshop, Substance 3D Painter, Maya, and Audacity
+- Expanded creative application plugins for Substance 3D Painter, Maya, and Audacity
 - A separate project and changelist model for Godot, Unreal Engine, and other multi-file hosts
 - Public REST API & webhook system
 - Audit log UI
@@ -86,5 +86,5 @@ Clustta is in active development and used in production at [Eaxum](https://eaxum
 |----------|--------|
 | Windows 10/11 | ✅ Stable |
 | macOS (Intel & Apple Silicon) | ✅ Stable |
-| Linux (Ubuntu/Debian-based, also on [Flathub](https://flathub.org)) | ✅ Stable |
+| Linux (Ubuntu/Debian `.deb` and `.AppImage`) | ✅ Stable |
 | Studio Server | ✅ Docker on Linux or native Windows binary |

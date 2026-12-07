@@ -52,4 +52,17 @@ Shortcuts work in Clustta Desktop when the relevant view has focus. Use **Ctrl**
 | `Ctrl+Shift+H` | Collapse collections |
 | `Esc` | Cancel or close the current interaction |
 
+## Code Editor
+
+When the integrated Code Editor view is active:
+
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl+B` | Toggle Code Editor file explorer |
+| `Ctrl+S` | Save active file |
+| `Ctrl+Shift+S` | Save all modified files |
+| `Ctrl+F` | Find in active file (overrides Fetch) |
+| `Ctrl+P` | Toggle Details pane (overrides Toggle full paths) |
+| `Ctrl+Z` / `Ctrl+Shift+Z` | Undo / Redo |
+
 Context menus and tooltips show shortcuts beside available actions. Permissions, selection, file state, and the active view determine whether an action can run; a shortcut does not bypass those requirements. For Agent composer commands and references, see [AI Agent](../features/ai-agent.md#setting-it-up).

@@ -52,9 +52,9 @@ Tags are shared project labels, but each asset has its own checkpoint assignment
 
 ### Building with dependencies
 
-Choose **Build with dependencies** from an asset's context menu, or press `Ctrl+Shift+F` (`Cmd+Shift+F` on macOS). Clustta resolves the linked dependency graph and shows the exact checkpoints it will restore, including downloads, conflicts, and locally modified files.
+Choose **Build with dependencies** from an asset's context menu, or press `Ctrl+Shift+F` (`Cmd+Shift+F` on macOS). Clustta resolves the linked dependency graph and opens the **Download** plan modal showing the exact checkpoints it will restore, including downloads, conflicts, and locally modified files.
 
-Review the plan before selecting **Build**. Conflicting requirements must be resolved first. Locally modified files require the **Overwrite locally modified dependency files** confirmation; checkpoint any work you need to preserve before allowing replacement.
+You can select or clear individual entries (**Select all** / **Clear**), toggle **Only direct** to limit to direct dependencies, or filter by **File type** extension before clicking **Download selected (N)**. Conflicting requirements must be resolved first. Locally modified files require the **Overwrite N locally modified file(s)** confirmation; checkpoint any work you need to preserve before allowing replacement.
 
 Clustta downloads missing chunks and restores dependencies before the assets that use them. If requirements change after the preview was opened, the build is rejected so you can review a fresh plan.
 
@@ -63,14 +63,18 @@ Clustta downloads missing chunks and restores dependencies before the assets tha
 For remote projects, users with permission to manage dependencies can open an asset's **dependency graph view**. The graph:
 
 - Shows the asset and its direct dependencies by default.
-- Displays asset or collection type, selected version, assignee, and status where applicable.
+- Displays asset or collection type, selected version, assignee, status, and a header conflict counter where applicable.
 - Surfaces unresolved selectors and other dependency warnings on the affected node.
 - Provides node actions to navigate to an item, assign an asset where permitted, change its version, or remove the relationship.
 - Includes a fit-view action for recentering the graph.
-- Provides a **Full graph** toggle to expand recursively and show transitive dependencies.
+- Provides a **Collection contents** toggle (enabled by default) and a **Full graph** toggle to expand recursively and show transitive dependencies.
 - Opens a searchable dependency picker beside the graph for adding relationships in place.
 
 The graph and details pane represent the same project relationships. Changes made in either place appear in the other.
+
+### Dependency presets
+
+From the Dependencies pane, you can save an asset's current dependency list as a named **Dependency Preset** (**Save as Preset**). Saved presets can be searched, applied to other assets, updated, or deleted.
 
 ## Compatibility with older studios
 

@@ -12,7 +12,7 @@ Extensions run inside an isolated host process with core-owned authentication, c
 
 ## Creative application plugins
 
-Clustta plugins are available for Blender, FreeCAD, Krita, GIMP, Inkscape, Nuke, Houdini, and Cavalry. They resolve the open document through Clustta Desktop and bring Track, Checkpoint, Sync, and Change Status into the host application. Hosts with a verified safe reopen lifecycle also support Update directly; the others guide the user to complete Update from Clustta Desktop. Blender additionally includes optional dependency workflows.
+Clustta plugins are available for Blender, Photoshop, FreeCAD, Krita, GIMP, Inkscape, Nuke, Houdini, and Cavalry. They resolve the open document through Clustta Desktop and bring Track, Checkpoint, Sync, and Change Status into the host application. Hosts with a verified safe reopen lifecycle also support Update directly; the others guide the user to complete Update from Clustta Desktop. Blender additionally includes optional dependency workflows.
 
 [Browse plugins, compatibility, and installation steps](./plugins.md).
 
@@ -66,6 +66,6 @@ The AI Agent gives supported assistants controlled access to Clustta project con
 
 - **Public REST API** with documented OpenAPI schema (currently the bridge is internal-stable, not external-stable)
 - **Webhook system** so external tools can react to Clustta events (sync, checkpoint, status change)
-- **More first-party plugins** for Photoshop, Substance 3D Painter, Maya, and an in-host Audacity workflow
+- **More first-party plugins** for Substance 3D Painter, Maya, and an in-host Audacity workflow
 - **Project and changelist integrations** for Godot, Unreal Engine, and other multi-file hosts after a separate safety model is defined
 - **More production tracker integrations** (Shotgrid, Ftrack), installable or built as `.clx` extensions

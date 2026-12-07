@@ -13,17 +13,18 @@ Sync moves data in both directions:
 
 Each sync is **selective**:
 
-- You only download the binary chunks for assets that are **assigned to you** or live in **Shared** collections.
+- Standard sync pulls **metadata and previews** without downloading large binary chunks upfront; file data is fetched on demand when you download or build an asset (or when using a full project backup).
 - Other people's work-in-progress files don't fill your disk.
 - The server filters project data according to your access; sync does not grant visibility to restricted work.
 
 ## Triggering a sync
 
-Three ways:
+Two ways:
 
 - **Click Sync** in the title bar / studio dropdown
 - Press **`Ctrl+Alt+S`** (`Cmd+Alt+S` on macOS)
-- Toggle **Sync after checkpoint** in the Create Checkpoint dialog (one-shot)
+
+An opt-in experimental **Sync after checkpoint** setting and an experimental background metadata update mode are also available under **User Settings > Experimental Features**.
 
 The status indicator at the top of the app shows current sync state:
 
@@ -56,11 +57,11 @@ The transfer uses content-addressed storage, so chunks shared across files or be
 
 When you sync down:
 
-- **All metadata changes** from other people
-- **Chunks for newly-assigned items**, including everything pulled in by transitive dependencies
-- **Updated chunks** for items already on your disk where the server has a newer version
+- **All metadata changes** and preview thumbnails from other people
+- **Updated checkpoint availability** for items already on your disk where the server has a newer version (marking them **Outdated** until you pull their content)
+- **Fetchable** markers for newly available assets whose files haven't been downloaded to your machine yet
 
-You'll then see those items as **Outdated** until you click them to actually pull the new content into your working file.
+Binary chunks are downloaded selectively when you fetch or build an asset (or when running a full backup).
 
 ## Asset states during sync
 
@@ -72,7 +73,8 @@ Assets carry a visual state indicator. After syncing you might see:
 | **Modified** | Local edits since last checkpoint | Checkpoint to preserve |
 | **Outdated** | Server has a newer version | Click to pull |
 | **Untracked** | New file in working folder, not yet known to Clustta | Click to track |
-| **Rebuild** | Asset is registered but no local file (new device, freed space) | Click to download |
+| **Fetchable** | Asset has checkpoints on the server, no local file yet (new device, freed space) | Click to download |
+| **Missing** | Registered asset with no local file and no checkpoints (or broken link) | Restore or re-track |
 
 See [Collections & Assets](./collections-and-assets.md) for more on managing local files.
 
@@ -107,7 +109,7 @@ A conflict happens when two collaborators independently created something the se
 1. **Same name, same parent collection** for two collections.
 2. **Same name, same parent collection, same extension** for two assets.
 
-When sync detects a conflict, it pauses and surfaces a **conflict resolution dialog**. You get two options per conflict:
+When sync detects a conflict, it pauses and surfaces a **conflict resolution dialog**. You can resolve each conflict individually (and nested child conflicts recursively with their parent collection) or use **Merge All**. You get two options per conflict:
 
 ### Rename (keep mine local, theirs becomes canonical)
 

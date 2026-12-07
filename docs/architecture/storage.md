@@ -48,7 +48,7 @@ Metadata-only mode is available only for remote projects that can sync with a st
 
 Use metadata-only mode when local disk space matters more than repeated download speed. File content remains available from the studio server, but Clustta may need to download it again the next time it is opened or restored. This uses less local storage and more network data over time.
 
-You can enable it in **Settings > Advanced > Metadata only**. You will not see this option for local-only Personal projects because they have no remote server copy to fetch from.
+You can enable it globally in **User Settings > Experimental Features**. It applies to remote projects that sync with a studio server (local-only Personal projects keep their chunks locally).
 
 ## How file storage works
 
