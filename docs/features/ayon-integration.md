@@ -30,6 +30,7 @@ Clustta remains responsible for the workfile, checkpoints, synchronization, depe
 
 You need:
 
+- The **AYON** `.clx` extension installed and enabled in Clustta Desktop, available from [clustta.com/plugins-extensions-integrations](https://clustta.com/plugins-extensions-integrations) (see [Extensions](./extensions.md)).
 - An AYON Server reachable from the computers configuring and using the integration.
 - An AYON service-user API key that can read the projects, folders, tasks, task types, and statuses you want to import.
 - A Clustta plan that includes integrations when using the hosted service.

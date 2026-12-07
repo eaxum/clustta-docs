@@ -1,6 +1,14 @@
-# Integrations and Plugins
+# Integrations, Extensions and Plugins
 
-Clustta connects to your existing creative pipeline through integrations with production tools and local APIs for plugin development.
+Clustta connects to your existing creative pipeline through installable `.clx` extensions for production platforms, creative application plugins, and local APIs.
+
+## Extensions (`.clx`)
+
+Clustta's integration system uses installable `.clx` extension packages to connect Clustta Desktop to external production trackers and pipeline platforms through a provider-neutral contract. Clustta does not ship built-in extensions - install the extensions you need (including AYON and Kitsu) from [clustta.com/plugins-extensions-integrations](https://clustta.com/plugins-extensions-integrations).
+
+Extensions run inside an isolated host process with core-owned authentication, capability gating, and a brokered HTTP client.
+
+[Learn about extensions, capabilities, and building `.clx` packages](./extensions.md).
 
 ## Creative application plugins
 
@@ -60,4 +68,4 @@ The AI Agent gives supported assistants controlled access to Clustta project con
 - **Webhook system** so external tools can react to Clustta events (sync, checkpoint, status change)
 - **More first-party plugins** for Photoshop, Substance 3D Painter, Maya, and an in-host Audacity workflow
 - **Project and changelist integrations** for Godot, Unreal Engine, and other multi-file hosts after a separate safety model is defined
-- **More production tracker integrations** (Shotgrid, Ftrack)
+- **More production tracker integrations** (Shotgrid, Ftrack), installable or built as `.clx` extensions

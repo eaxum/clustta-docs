@@ -4,9 +4,9 @@ outline: [2, 3]
 
 # Plugins
 
-Clustta plugins bring the current-file workflow into creative applications. They connect to the authenticated Plugin Bridge in Clustta Desktop, resolve the open document to its project and asset, and leave repository storage, permissions, and synchronization in Clustta.
+Clustta plugins bring the current-file workflow into creative applications. They connect to the authenticated Plugin Bridge in Clustta Desktop, resolve the open document to its project and asset, and leave repository storage, permissions, and synchronization in Clustta. For external production trackers and pipeline platforms, install `.clx` [Extensions](./extensions.md) in Clustta Desktop instead.
 
-[Browse plugins and integrations](https://clustta.com/plugins-and-integrations).
+[Browse plugins, extensions, and integrations](https://clustta.com/plugins-extensions-integrations).
 
 ## Requirements
 

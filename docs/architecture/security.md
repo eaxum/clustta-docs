@@ -42,6 +42,16 @@ Every chunk is identified by SHA-256 hash. This gives you:
 - **Integrity guarantees** - Reconstructed files are verified against the recorded hash before being returned to the user.
 - **Predictable identity** - The same content always produces the same chunk; no hidden mutations.
 
+### Extension sandboxing
+
+Installed `.clx` integration extensions run inside an isolated `--extension-host` subprocess with a 128 MiB memory limit and an embedded Goja JavaScript runtime rather than the main Clustta Desktop process:
+
+- **Core-owned credentials** - Authentication (`token`, `password`, `oidc`) and OIDC token refresh execute natively in Clustta Desktop; raw credentials and access tokens are never passed to extension JavaScript.
+- **Brokered network access** - Outbound requests and redirects pass through a native HTTP broker that injects auth headers and enforces manifest-declared `networkHosts`.
+- **Capability and file gating** - Handlers require matching declared `capabilities`, and file uploads are restricted to explicitly authorized `allowedFiles` paths.
+
+See [Extensions](../features/extensions.md) for the extension model and manifest contract.
+
 ## Access controls
 
 ### Authentication

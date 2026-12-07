@@ -151,9 +151,10 @@ export default defineConfig({
         ],
       },
       {
-        text: 'Integrations and Plugins',
+        text: 'Integrations, Extensions and Plugins',
         items: [
           { text: icon(icons.bookOpen, 'Overview'), link: '/features/integrations' },
+          { text: icon(icons.box, 'Extensions'), link: '/features/extensions' },
           { text: icon(icons.brick, 'Plugins'), link: '/features/plugins' },
           { text: icon(icons.puzzle, 'AYON'), link: '/features/ayon-integration' },
           { text: icon(icons.puzzle, 'Kitsu'), link: '/features/kitsu-integration' },

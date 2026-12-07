@@ -65,6 +65,7 @@ Clustta combines the task output with the parent collection, mapped template, an
 
 You need:
 
+- The **Kitsu** `.clx` extension installed and enabled in Clustta Desktop from [clustta.com/plugins-extensions-integrations](https://clustta.com/plugins-extensions-integrations) for project browsing, initial sync, and push actions (see [Extensions](./extensions.md)). Always-on real-time event sync runs on the Clustta Studio server.
 - A running Kitsu/Zou instance reachable from the Clustta server.
 - HTTPS in production. The server sends the service-account credentials again whenever it reconnects.
 - A dedicated Kitsu service account with permission to read the projects, tasks, people, task types, and task statuses you want to synchronize.

@@ -8,7 +8,7 @@ Clustta is split across three repositories, each with a specific job:
 
 | Component | Repo | Role |
 |-----------|------|------|
-| **Desktop client** | [clustta-client](https://github.com/eaxum/clustta-client) | What artists install. Runs locally on Windows/macOS/Linux. |
+| **Desktop client** | [clustta-client](https://github.com/eaxum/clustta-client) | What artists install. Runs locally on Windows/macOS/Linux and hosts the DCC Bridge and sandboxed `.clx` [extensions](../features/extensions.md). |
 | **Studio server** | [clustta-studio](https://github.com/eaxum/clustta-studio) | Per-studio team server. Coordinates collaboration, project sync, studio access. Self-hosted or Cloud. |
 | **Global server** | [clustta-server](https://github.com/eaxum/clustta-server) | Cloud-hosted by Eaxum. Handles identity, account management, billing, invitations, share links. |
 
